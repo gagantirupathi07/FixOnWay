@@ -50,6 +50,9 @@ public class User {
     @Column(nullable = false, length = 15, unique = true)
     private String phoneNumber;
 
+    @Column(length = 500)
+    private String profileImageUrl;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     @Builder.Default

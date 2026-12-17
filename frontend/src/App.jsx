@@ -1,31 +1,112 @@
-import { useEffect, useState } from "react";
-import api from "./services/api";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { AuthProvider, useAuth } from "./context/AuthContext";
+import ProtectedRoute from "./components/ProtectedRoute";
 
-function App() {
-    const [status, setStatus] = useState("Checking backend...");
+import Home from "./pages/Home";
+import Register from "./pages/Register";
+import VerifyEmail from "./pages/VerifyEmail";
+import Login from "./pages/Login";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
+import Dashboard from "./pages/Dashboard";
+import Profile from "./pages/Profile";
+import RoadsideAssistance from "./pages/RoadsideAssistance";
 
-    useEffect(() => {
-        api.get("/health")
-            .then(response => {
-                console.log("Backend response:", response.data);
-                setStatus(response.data.message);
-            })
-            .catch(error => {
-                console.error("Backend error:", error);
-                console.error("Error response:", error.response);
-                console.error("Request URL:", error.config?.url);
-                console.error("Base URL:", error.config?.baseURL);
-                setStatus("Backend connection failed");
-            });
-    }, []);
+import "./styles/auth.css";
 
+function PublicRoute({ children }) {
+    const { user, loading } = useAuth();
+
+    if (loading) {
+        return <div className="loading-screen">Loading FixOnWay...</div>;
+    }
+
+    return user ? <Navigate to="/dashboard" replace /> : children;
+}
+
+function AppRoutes() {
     return (
-        <div className="app">
-            <h1>FixOnWay</h1>
-            <p>Your Roadside Assistance Partner</p>
-            <p>{status}</p>
-        </div>
+        <Routes>
+            <Route path="/" element={<Home />} />
+
+            <Route
+                path="/register"
+                element={
+                    <PublicRoute>
+                        <Register />
+                    </PublicRoute>
+                }
+            />
+
+            <Route path="/verify-email" element={<VerifyEmail />} />
+
+            <Route
+                path="/login"
+                element={
+                    <PublicRoute>
+                        <Login />
+                    </PublicRoute>
+                }
+            />
+
+            <Route
+                path="/forgot-password"
+                element={
+                    <PublicRoute>
+                        <ForgotPassword />
+                    </PublicRoute>
+                }
+            />
+
+            <Route
+                path="/reset-password"
+                element={
+                    <PublicRoute>
+                        <ResetPassword />
+                    </PublicRoute>
+                }
+            />
+
+            <Route
+                path="/dashboard"
+                element={
+                    <ProtectedRoute>
+                        <Dashboard />
+                    </ProtectedRoute>
+                }
+            />
+
+            <Route
+                path="/profile"
+                element={
+                    <ProtectedRoute>
+                        <Profile />
+                    </ProtectedRoute>
+                }
+            />
+
+            <Route
+                path="/roadside-assistance"
+                element={
+                    <ProtectedRoute>
+                        <RoadsideAssistance />
+                    </ProtectedRoute>
+                }
+            />
+
+            <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
     );
 }
 
-export default App;
+function App() {
+    return (
+        <BrowserRouter>
+            <AuthProvider>
+                <AppRoutes />
+            </AuthProvider>
+        </BrowserRouter>
+    );
+}
+
+export default App; 
