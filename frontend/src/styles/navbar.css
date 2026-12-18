@@ -1,0 +1,172 @@
+.main-navbar {
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid #e8eee9;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-container {
+    max-width: 1400px;
+    min-height: 76px;
+    padding: 0 5%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.navbar-logo {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+}
+
+.brand-name {
+    color: #263b2d;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.brand-name span {
+    color: #477c58;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #647268;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #477c58;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.nav-dashboard,
+.nav-profile,
+.nav-logout,
+.nav-login,
+.nav-register {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.nav-dashboard,
+.nav-profile {
+    color: #52675a;
+}
+
+.nav-dashboard:hover,
+.nav-profile:hover {
+    color: #477c58;
+}
+
+.nav-logout {
+    border: none;
+    background: transparent;
+    color: #b34b4b;
+    cursor: pointer;
+}
+
+.nav-logout:hover {
+    color: #8e3030;
+}
+
+.nav-login {
+    color: #477c58;
+}
+
+.nav-register {
+    background: #477c58;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 8px;
+}
+
+.nav-register:hover {
+    background: #376747;
+}
+
+.navbar-avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #e8f1ea;
+    color: #477c58;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #dce9df;
+    flex-shrink: 0;
+}
+
+.navbar-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (max-width: 1000px) {
+    .navbar-container {
+        flex-wrap: wrap;
+        padding: 12px 4%;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .nav-actions {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 700px) {
+    .navbar-container {
+        justify-content: center;
+    }
+
+    .brand {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .nav-links,
+    .nav-actions {
+        justify-content: center;
+        width: 100%;
+        flex-wrap: wrap;
+    }
+}

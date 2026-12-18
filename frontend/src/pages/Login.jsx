@@ -2,8 +2,7 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Eye, EyeOff, LogIn } from "lucide-react";
 import AuthLayout from "../components/AuthLayout";
-import { useAuth } from "../context/AuthContext";
-
+import { useAuth } from "../context/authContext";
 function Login() {
     const { login } = useAuth();
     const navigate = useNavigate();

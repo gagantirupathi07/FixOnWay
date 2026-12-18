@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/FixOnWay.iml" filepath="$PROJECT_DIR$/FixOnWay.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/FixOnWay.iml" filepath="$PROJECT_DIR$/.idea/FixOnWay.iml" />
     </modules>
   </component>
 </project>

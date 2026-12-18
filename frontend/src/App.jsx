@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { AuthProvider, useAuth } from "./context/AuthContext";
+import { AuthProvider, useAuth } from "./context/authContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 import Home from "./pages/Home";
@@ -11,6 +11,8 @@ import ResetPassword from "./pages/ResetPassword";
 import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
 import RoadsideAssistance from "./pages/RoadsideAssistance";
+import Vehicles from "./pages/Vehicles";
+import ServiceHistory from "./pages/ServiceHistory";
 
 import "./styles/auth.css";
 
@@ -86,10 +88,28 @@ function AppRoutes() {
             />
 
             <Route
+                path="/vehicles"
+                element={
+                    <ProtectedRoute>
+                        <Vehicles />
+                    </ProtectedRoute>
+                }
+            />
+
+            <Route
                 path="/roadside-assistance"
                 element={
                     <ProtectedRoute>
                         <RoadsideAssistance />
+                    </ProtectedRoute>
+                }
+            />
+
+            <Route
+                path="/service-history"
+                element={
+                    <ProtectedRoute>
+                        <ServiceHistory />
                     </ProtectedRoute>
                 }
             />
@@ -99,7 +119,7 @@ function AppRoutes() {
     );
 }
 
-function App() {
+export default function App() {
     return (
         <BrowserRouter>
             <AuthProvider>
@@ -108,5 +128,3 @@ function App() {
         </BrowserRouter>
     );
 }
-
-export default App; 

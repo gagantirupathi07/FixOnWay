@@ -15,7 +15,7 @@ import {
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import ImageCropper from "../components/ImageCropper";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/authContext";
 import profileApi from "../api/profileApi";
 import "../styles/profile.css";
 
@@ -74,8 +74,9 @@ function Profile() {
         loadProfile();
 
         return () => {
-            if (imageUrl) URL.revokeObjectURL(imageUrl);
-            if (cropUrlRef.current) URL.revokeObjectURL(cropUrlRef.current);
+            if (cropUrlRef.current) {
+                URL.revokeObjectURL(cropUrlRef.current);
+            }
         };
     }, []);
 
@@ -145,7 +146,6 @@ function Profile() {
         setError("");
     };
 
-    // STEP 1: Select image and open crop editor. Do not upload here.
     const handleImageSelect = e => {
         const file = e.target.files?.[0];
         e.target.value = "";
@@ -176,7 +176,6 @@ function Profile() {
         setCropImage(url);
     };
 
-    // STEP 2: Upload only when Save Photo is clicked.
     const handleCropSave = async croppedFile => {
         try {
             setUploading(true);
@@ -197,6 +196,8 @@ function Profile() {
 
             await loadProfileImage();
 
+            window.dispatchEvent(new Event("profile:image-updated"));
+
             setSuccess("Profile picture updated successfully.");
         } catch (err) {
             console.error("Image upload error:", err);
@@ -209,7 +210,6 @@ function Profile() {
         }
     };
 
-    // STEP 3: Cancel without uploading.
     const handleCropCancel = () => {
         setCropImage(null);
 
@@ -231,6 +231,8 @@ function Profile() {
                 if (prev) URL.revokeObjectURL(prev);
                 return "";
             });
+
+            window.dispatchEvent(new Event("profile:image-updated"));
 
             setSuccess("Profile picture removed successfully.");
         } catch (err) {
